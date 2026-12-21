@@ -2,17 +2,69 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/services", "destination": "/pricing", "permanent": true },
-    { "source": "/work-with-me/courses", "destination": "/work-with-me/online-courses", "permanent": true },
-    { "source": "/insights", "destination": "https://insights.righthandassistance.com/insights-right-hand-assistance", "permanent": false },
-    { "source": "/blog", "destination": "https://insights.righthandassistance.com/insights-right-hand-assistance", "permanent": false }
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/work-with-me/courses",
+      "destination": "/work-with-me/online-courses",
+      "permanent": true
+    },
+    {
+      "source": "/insights",
+      "destination": "https://insights.righthandassistance.com/insights-right-hand-assistance",
+      "permanent": false
+    },
+    {
+      "source": "/blog",
+      "destination": "https://insights.righthandassistance.com/insights-right-hand-assistance",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-    ] },
-    { "source": "/img/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=2592000" } ] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<sub>.*)\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }
