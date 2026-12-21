@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, services } from '../data/site.js';
+---
+<Base
+  home
+  title="Home"
+  description="Right Hand Assistance, Geraldton WA. Jasmine Marsh and team turn your expertise into finished documents, online courses and reports, and take repeat admin and tech jobs off your plate. No chasing, no tech talk."
+>
+  <section class="band-olive opening">
+    <div class="wrap">
+      <h1>I’m the bridge between small business and <em class="accent">technology.</em></h1>
+      <p class="sub-line">You know your topic. We handle the rest. No chasing, no tech talk.</p>
+      <p class="sig">Jasmine Marsh, founder of Right Hand Assistance, Geraldton WA</p>
+      <div class="btn-row">
+        <a class="btn btn-ivory" href={site.booking} target="_blank" rel="noopener">Book a free 30-minute chat</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight band-ivory">
+    <div class="wrap services-line">
+      Documents &amp; reports · Surveys &amp; data · Courses &amp; training resources · AI tools
+      <a href={site.requestJob} target="_blank" rel="noopener">Request a job</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What we can <em class="accent">take on</em></h2>
+      <div class="cards">
+        {services.map((s) => (
+          <a class="card" href={`/work-with-me/${s.slug}`}>
+            <div class="img-wrap"><img src={s.img} alt={s.alt} width="1200" height="900" loading="lazy" /></div>
+            <h3>{s.title}</h3>
+            <p>{s.short}</p>
+            <span class="more">See how it works</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-ivory">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Sound familiar?</p>
+        <ul class="quotes">
+          <li>“I know what needs doing. I just get stuck on the tech part.”</li>
+          <li>“It should take five minutes. It takes me half an hour.”</li>
+          <li>“I know I saved it somewhere.”</li>
+          <li>“Someone told me I need a new system. I nodded. I have no idea if they’re right.”</li>
+        </ul>
+      </div>
+      <div>
+        <img class="photo" src="/img/still-life.jpg" alt="A laptop and a cup of coffee on a sunlit bed" width="900" height="1080" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <p class="eyebrow">Who we work with</p>
+      <p><strong>Experts and educators.</strong> Consultants, coaches and trainers turning what they know into workbooks, courses, webinars and programmes.</p>
+      <p><strong>Organisations and funded programmes.</strong> Not-for-profits, councils, industry groups and funded programmes that need reports, surveys, training materials and resources done properly and on time.</p>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section>
+    <div class="wrap narrow">
+      <h2>More than an extra pair of <em class="accent">hands</em></h2>
+      <p>Two kinds of work land on our desk.</p>
+      <p><strong>The work you could do, but shouldn’t be.</strong> You know how. It’s just not what your week is for.</p>
+      <p><strong>The work you can’t do yourself.</strong> Designing it, building it, making sense of the data, getting your tools to work together. That takes creative and technical skills, and you’re busy being an expert in something else.</p>
+      <p>People call the second kind magic. It isn’t. It’s knowing the tools well and looking at the whole picture.</p>
+      <p>And if we suggest something, we’ll tell you in plain words what it fixes, what it costs and what happens if you leave it. Then you decide.</p>
+    </div>
+  </section>
+
+  <section class="band-olive">
+    <div class="wrap narrow">
+      <h2>When someone asks AI for help, does your name come up?</h2>
+      <p>Some of your future clients will ask a tool like ChatGPT instead of searching Google. Our free check looks at your website and gives you a score and a report on how well AI understands what you do.</p>
+      <div class="btn-row">
+        <a class="btn btn-ivory" href={site.auditor} target="_blank" rel="noopener">Check my website for free</a>
+      </div>
+      <p class="small" style="margin-top:1rem">We’ll ask for your name and email, and add you to our email list. You can unsubscribe any time.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Not sure where to <em class="accent">start?</em></h2>
+      <div class="offer-grid">
+        <div class="offer">
+          <h3>AI check-up</h3>
+          <div class="price">$249</div>
+          <p>See where AI is saving you time, where it isn’t and what to fix.</p>
+        </div>
+        <div class="offer">
+          <h3>Old-School Filing, New-School System</h3>
+          <div class="price">$249</div>
+          <p>When every file has its place, your team finds things fast and your AI works from the right information. That saves you time and money.</p>
+        </div>
+      </div>
+      <div class="btn-row"><a class="btn btn-line" href="/pricing#one-off">See what’s included</a></div>
+    </div>
+  </section>
+
+  <section class="band-ivory">
+    <div class="wrap">
+      <div class="split" style="align-items:start">
+        <div>
+          <p class="eyebrow">Recent work</p>
+          <ul class="ticks">
+            <li>A survey and report for a not-for-profit. We designed the survey, collected the responses, analysed the results and delivered a finished report.</li>
+            <li>Three online courses moved to a new platform, checked and ready for the client to publish.</li>
+            <li>AI assistants built so business owners and their teams get consistent, useful answers instead of going round in circles.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">How it works</p>
+          <ul class="ticks">
+            <li><strong>Name the job.</strong> Something on your list that’s stuck, slow or not your best use of time.</li>
+            <li><strong>Plan it or request it.</strong> At your monthly planning meeting, or with a quick form in between.</li>
+            <li><strong>Get it back done.</strong> We do the groundwork up front, so there’s no chasing and no fixing.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <p class="eyebrow">Pricing that’s easy to follow</p>
+      <p class="lead">Monthly support from $72 an hour. Standard rates for work in the systems you already have, Premium for designing and building something new. You only pay for the time used, nothing expires, and there’s no lock-in.</p>
+      <div class="btn-row"><a class="btn btn-line" href="/pricing">See pricing</a></div>
+    </div>
+  </section>
+
+  <section class="band-ivory">
+    <div class="wrap split photo-small">
+      <div>
+        <img class="photo" src="/img/rha-jasmine-standing.jpg" alt="Jasmine Marsh, founder of Right Hand Assistance" width="1000" height="1250" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">Why Right Hand Assistance?</p>
+        <ul class="ticks">
+          <li><strong>Done right the first time.</strong> Every piece is checked by a person before it reaches you.</li>
+          <li><strong>Hand it over and get on with your day.</strong> We do the groundwork up front, so you’re not fielding questions, chasing updates or checking in on us.</li>
+          <li><strong>Experienced and qualified.</strong> Led by Jasmine Marsh: 8+ years’ experience, Virtual Assistant of the Year nominee, Business Diploma, and certificates from Anthropic’s courses on Claude.</li>
+          <li><strong>Fair billing.</strong> 15-minute blocks, pay only for what’s used, no hours that expire, and no GST added.</li>
+          <li><strong>Local and easy to reach.</strong> Western Australian hours, one point of contact.</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href={site.booking} target="_blank" rel="noopener">Book a free 30-minute chat</a>
+          <a href="/about">More about Jasmine</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+import { breadcrumbs } from '../data/schema.js';
+const packages = [
+  { name: 'Helping Hand', hours: 'Up to 10 hrs a month', std: 76, prem: 109, fit: 'One or two stuck projects and a few regular jobs' },
+  { name: 'Right Hand', hours: 'Up to 20 hrs a month', std: 74, prem: 106, fit: 'Steady weekly help across documents, platforms and admin' },
+  { name: 'Right Hand Plus', hours: '30 or more hrs a month', std: 72, prem: 104, fit: 'Several programmes, launches or reports running at once' },
+];
+const faqs = [
+  ['What’s the difference between Standard and Premium?', 'Standard is work in systems you already have. Premium is building something new. We agree which applies before we start.'],
+  ['Do you work with funded programmes?', 'Yes. We help with reports, surveys, training resources, documents and AI tools. We don’t do bookkeeping.'],
+  ['Do you use AI?', 'Yes, where it really helps, and we’re trained to use it well. A person checks everything before it reaches you, and we only share what a task needs. Never your payment details or personal information.'],
+  ['Who does the work?', 'Jasmine and Jessie, based in Western Australia. Sometimes a trusted specialist helps, at your usual rate.'],
+  ['How fast?', 'Simple jobs within 3 working days. Bigger jobs get a due date agreed with you.'],
+  ['What if it’s urgent?', 'Phone us. Same-day or 48-hour work has a 20% rush fee.'],
+];
+---
+<Base
+  title="Pricing"
+  heroTitle="Support you can count on, priced by the kind of work"
+  description="Right Hand Assistance pricing: monthly support from $72 an hour, On Call from $80 an hour, AI check-up $249, Old-School Filing, New-School System $249. 15-minute blocks, no lock-in, no GST."
+  schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing' }])]}
+>
+  <section>
+    <div class="wrap">
+      <div class="tiers">
+        <div><h3>Standard</h3><p>is work inside the systems you already have: your templates, website, course platform, folders and lists.</p></div>
+        <div><h3>Premium</h3><p>is designing, building or setting up something new: reports, surveys, brand templates, new pages and courses, jobs that run themselves, and AI tools.</p></div>
+      </div>
+      <p style="margin-top:1.6rem">Each 15-minute block is billed at the rate for that task. We agree which rate applies before work starts, so there are no surprises on your invoice.</p>
+    </div>
+  </section>
+
+  <section class="band-ivory">
+    <div class="wrap">
+      <h2>Monthly <em class="accent">support</em></h2>
+      <div class="packages">
+        {packages.map((p) => (
+          <div class="package">
+            <h3>{p.name}</h3>
+            <div class="hours">{p.hours}</div>
+            <p class="rate"><strong>${p.std}</strong>/hr Standard</p>
+            <p class="rate"><strong>${p.prem}</strong>/hr Premium</p>
+            <p class="fit">{p.fit}</p>
+          </div>
+        ))}
+      </div>
+      <p style="margin-top:1.6rem">Every package includes a monthly planning meeting, billed as package time.</p>
+      <p>Not sure how many hours you need? <a href={site.booking} target="_blank" rel="noopener">Book a free call.</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>On <em class="accent">Call</em></h2>
+      <p class="lead">$80/hr Standard · $115/hr Premium</p>
+      <p>For the odd job, with no meetings and no monthly commitment. Send the job through the request form, get a quote, pay up front, and receive the finished work with two rounds of changes included.</p>
+      <div class="btn-row"><a class="btn btn-line" href={site.requestJob} target="_blank" rel="noopener">Request a job</a></div>
+    </div>
+  </section>
+
+  <section class="band-olive" id="one-off">
+    <div class="wrap">
+      <h2>One-off help, at a set <em class="accent">price</em></h2>
+      <div class="offer-grid">
+        <div class="offer" style="color:var(--ash)">
+          <h3>AI check-up</h3>
+          <div class="price">$249</div>
+          <p>You’re using AI, but you’re repeating yourself, getting mixed answers or going round in circles. We look at how you use it now, then show you where it’s saving you time, where it isn’t and what to fix.</p>
+        </div>
+        <div class="offer" style="color:var(--ash)">
+          <h3>Old-School Filing, New-School System</h3>
+          <div class="price">$249</div>
+          <p>When every file has its place, everything that relies on those files works better. Your team finds what they need without asking you. Your AI tools work from the right document instead of an old draft, so you get better answers and spend less time fixing them. Less hunting and less redoing saves you time and money.</p>
+          <p>We set it up with you on your computer, Google Drive or OneDrive. You get:</p>
+          <ul class="ticks">
+            <li>A call to map out what you have and how you look for things</li>
+            <li>Your own filing map, as a PDF</li>
+            <li>A set of folders ready to use, with a note in each one saying what goes there</li>
+            <li>A screen-share session to set it up together</li>
+          </ul>
+          <p>It takes about two weeks, start to finish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>Something <em class="accent">bigger?</em></h2>
+      <p>Custom projects and bigger jobs go in three steps:</p>
+      <div class="steps">
+        <div><div class="num">1</div><h3>A free 30-minute chat</h3><p>We find out whether we’re the right fit for the job. If you need someone else, we’ll tell you.</p></div>
+        <div><div class="num">2</div><h3>A 90-minute scoping call, $249</h3><p>If we’re a fit, we work through exactly what you need, what it involves and what could trip it up.</p></div>
+        <div><div class="num">3</div><h3>Your quote</h3><p>You get a fixed price and a due date, agreed before any work starts. If you go ahead, the $249 is already included in that price, not added on top.</p></div>
+      </div>
+      <p style="margin-top:1.6rem">If your project needs it, we bring in our specialist developer. With them on board, there’s almost nothing we can’t build or solve.</p>
+      <div class="btn-row"><a class="btn" href={site.booking} target="_blank" rel="noopener">Book a free 30-minute chat</a></div>
+    </div>
+  </section>
+
+  <section class="band-ivory">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h2>How billing <em class="accent">works</em></h2>
+        <ul class="ticks">
+          <li>Time is billed in 15-minute blocks, and you only pay for what’s used.</li>
+          <li>Monthly packages: you choose how often you’re invoiced, for example every $250 or $500 of work. Invoices are due on receipt.</li>
+          <li>Unused hours aren’t charged, and nothing expires because nothing is prepaid.</li>
+          <li>Same-day or 48-hour work has a 20% rush fee.</li>
+          <li>No minimum term and no notice period.</li>
+          <li>All prices are in Australian dollars. No GST is added.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>For organisations and funded <em class="accent">programmes</em></h2>
+        <p>If your work is funded or needs board sign-off, we can quote by project, with a fixed price and a due date agreed up front. Reports, surveys, training materials and AI tools are all quoted this way on request.</p>
+        <h3 style="margin-top:2rem">What we don’t do</h3>
+        <p>We don’t do bookkeeping. Inbox, social media and light customer service are available as holiday cover only, at the Standard or Premium rate depending on the task. Representing you in person at events is quoted separately.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow faq">
+      <h2>Questions</h2>
+      {faqs.map(([q, a]) => (
+        <details><summary>{q}</summary><p>{a}</p></details>
+      ))}
+    </div>
+  </section>
+</Base>

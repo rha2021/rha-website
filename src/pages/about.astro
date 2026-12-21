@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+import { person, breadcrumbs } from '../data/schema.js';
+---
+<Base
+  title="About Jasmine Marsh"
+  heroTitle="Hi, I’m Jasmine."
+  description="Jasmine Marsh is the founder of Right Hand Assistance in Geraldton, Western Australia: the bridge between small business and technology. 8+ years’ experience, Business Diploma, Virtual Assistant of the Year nominee."
+  schema={[person, breadcrumbs([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])]}
+>
+  <section>
+    <div class="wrap split photo-small">
+      <div><img class="photo" src="/img/rha-jasmine-steps.jpg" alt="Jasmine Marsh, founder of Right Hand Assistance, sitting on steps with her laptop" width="1000" height="1250" /></div>
+      <div>
+        <p>My business card says Digital Business Solutions Specialist. What I tell people is this:</p>
+        <h2>I’m the bridge between small business and <em class="accent">technology.</em></h2>
+        <p>On one side is your business, the thing you know inside out. On the other is everything it needs to run: the course platform, the forms, the spreadsheets, the AI tool everyone says you should be using.</p>
+        <p>I stand in the middle and get the two working together, so you don’t have to learn it all yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-ivory">
+    <div class="wrap narrow">
+      <h2>What I <em class="accent">bring</em></h2>
+      <p>My clients are coaches, consultants, trainers and not-for-profits, and they’re very good at what they do. Some of what they hand me, they could do themselves. They’d just rather spend that time on the work only they can do.</p>
+      <p>The rest takes creative and technical skills they don’t have. I specialise in design, technology and the way a business runs day to day, so I take care of that part too.</p>
+    </div>
+  </section>
+
+  <section class="band-olive">
+    <div class="wrap narrow">
+      <h2>How I <em class="accent">work</em></h2>
+      <ul class="ticks">
+        <li><strong>I speak plain English.</strong> If something doesn’t make sense, I’ll keep explaining until it does. And I won’t push you into anything you’re not sure about.</li>
+        <li><strong>You decide.</strong> I’ll tell you what it fixes, what it costs and what happens if you leave it.</li>
+        <li><strong>I look at the whole picture.</strong> If I spot a problem or a quicker way, I’ll tell you, even if you didn’t ask.</li>
+        <li><strong>I ask my questions up front.</strong> Then you can get on with your week.</li>
+        <li><strong>I use AI where it really helps.</strong> A person checks everything. Just because AI can, doesn’t mean AI should.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>The short version of my <em class="accent">CV</em></h2>
+      <ul class="ticks">
+        <li>8+ years’ experience</li>
+        <li>A background in graphic design, administration, retail and hospitality</li>
+        <li>Virtual Assistant of the Year nominee</li>
+        <li>Business Diploma</li>
+        <li>Certificates from Anthropic’s courses on Claude, an AI assistant</li>
+        <li>Based in Geraldton, Western Australia</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band-ivory">
+    <div class="wrap narrow center">
+      <h2>Got something sitting <em class="accent">unfinished?</em></h2>
+      <p class="lead">Tell me about it.</p>
+      <div class="btn-row"><a class="btn" href={site.booking} target="_blank" rel="noopener">Book a free 30-minute chat</a></div>
+    </div>
+  </section>
+</Base>

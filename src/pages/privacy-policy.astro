@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../data/schema.js';
+const providers = [
+  ['Google Workspace', 'Email, calendar and call bookings, documents, file storage, and recording meetings (Google Meet with Gemini)'],
+  ['Vercel', 'Hosting our website, the AI Search Visibility Auditor and our other online tools, including request logs and rate limiting'],
+  ['Google Sites', 'Hosting our Insights blog'],
+  ['Google Firebase, Gemini and reCAPTCHA', 'Running the AI Search Visibility Auditor, storing audit results in Sydney (Firestore) and protecting it from bots'],
+  ['Google Fonts and Tailwind', 'Fonts and page code on our online tools (receive your IP address when a page loads)'],
+  ['Stripe', 'Processing card payments'],
+  ['ClickUp', 'Project and task management'],
+  ['Toggl', 'Tracking time on client projects (client or business name only)'],
+  ['Fathom', 'Recording and transcribing meetings'],
+  ['Anthropic (Claude) and OpenAI (ChatGPT)', 'AI assistance with client work and content (never with identifying personal information)'],
+  ['Zapier and n8n', 'Automating workflows between our tools'],
+  ['Canva', 'Designing documents and resources'],
+  ['Opus Clip', 'Editing video content'],
+  ['Apollo', 'Finding business contact details for outreach'],
+  ['1Password', 'Securely storing passwords and logins'],
+];
+---
+<Base
+  title="Privacy Policy"
+  description="How Right Hand Assistance collects, uses, stores and protects personal information, in line with the Australian Privacy Principles."
+  schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy-policy' }])]}
+>
+  <section>
+    <div class="wrap narrow prose">
+      <p><strong>Effective date: 21 December 2026</strong></p>
+
+      <h2>About This Policy</h2>
+      <p>Right Hand Assistance is owned and operated by Jasmine Marsh trading as Right Hand Assistance, ABN 19 915 795 085 (“we”, “us” and “our”). We provide document, report, course, admin and technology support, and AI tools, including our free AI Search Visibility Auditor.</p>
+      <p>This Privacy Policy explains what personal information we collect, why we collect it, how we hold and protect it, who we share it with, and how you can access, correct or delete it. It applies to our website, www.righthandassistance.com, our AI Search Visibility Auditor and our client services. We aim to handle personal information in line with the Australian Privacy Principles in the Privacy Act 1988 (Cth).</p>
+
+      <h2>Information We Collect</h2>
+      <p>We only collect personal information we reasonably need to provide our services and run our business. Depending on how you deal with us, this may include:</p>
+      <ul>
+        <li><strong>Contact details:</strong> name, email address, phone number, business name, role and website.</li>
+        <li><strong>Enquiry and booking details:</strong> what you tell us when you contact us, complete a form or book a free chat.</li>
+        <li><strong>Meeting notes and recordings:</strong> notes from calls, and recordings and transcripts of meetings (see Meeting Recordings below).</li>
+        <li><strong>Project information:</strong> documents, files and data you share with us so we can complete work for you (see Client Work below).</li>
+        <li><strong>Billing details:</strong> invoices and payment records. Card payments are processed by Stripe; we do not see or store your full card details.</li>
+        <li><strong>AI search audit information:</strong> see Our AI Search Visibility Auditor below.</li>
+        <li><strong>Marketing preferences:</strong> whether you have agreed to receive marketing emails from us.</li>
+        <li><strong>Business contact details from public sources:</strong> names, business email addresses and websites from business websites, LinkedIn and business data providers such as Apollo, used to contact businesses about services that may be relevant to them.</li>
+        <li><strong>Technical information:</strong> our website host, Vercel, logs basic request details such as your IP address and the pages requested, to keep the website secure and working.</li>
+      </ul>
+      <p><strong>Sensitive information.</strong> We do not ask for sensitive information, such as health information. Some client projects may involve sensitive information about our clients’ customers or staff. We handle this only as described under Client Work.</p>
+
+      <h2>Our AI Search Visibility Auditor</h2>
+      <p>Our free AI Search Visibility Auditor checks how visible your website is to AI search tools, and gives you a score and recommendations.</p>
+      <p><strong>What we store.</strong> When you run an audit, we store:</p>
+      <ul>
+        <li>your name;</li>
+        <li>your email address;</li>
+        <li>your business name;</li>
+        <li>your website address;</li>
+        <li>your audit score;</li>
+        <li>the technical findings about your website;</li>
+        <li>whether you agreed to receive marketing emails; and</li>
+        <li>the date of your audit.</li>
+      </ul>
+      <p>We do not store the full text of your report.</p>
+      <p>The audit only looks at your website’s public pages. It does not access any private or password-protected areas.</p>
+      <p><strong>Where it is stored.</strong> Audit information is stored in a secure Firestore database (Google Firebase) hosted in Sydney, Australia.</p>
+      <p><strong>Google’s role.</strong> To create your report, the website address or business name you enter, and the results of our scan, are sent to Google’s Gemini AI service. Google keeps these prompts for up to 30 days, then deletes them, and may process them outside Australia. Your name and email address are not sent to Gemini.</p>
+      <p><strong>Bot protection.</strong> The Auditor uses Google reCAPTCHA Enterprise (through Firebase App Check) on every visit to tell people from automated bots. It looks at device and browser information and sets a security cookie (_GRECAPTCHA). It is not used for analytics or advertising. reCAPTCHA is subject to Google’s Privacy Policy and Terms of Service.</p>
+      <p><strong>Hosting.</strong> The Auditor is hosted by Vercel, which logs requests and uses your IP address to limit audits to 5 every 10 minutes, to prevent misuse.</p>
+      <p><strong>Fonts and page code.</strong> The Auditor’s pages load fonts from Google Fonts and page code from Tailwind, so your IP address is shared with their servers when a page loads. They do not set cookies.</p>
+      <p><strong>How we use it.</strong> We use audit information to show you your results and, where offered, email them to you. If you tick the box to receive marketing emails, we may also send you follow-up emails about your results and our services. You can unsubscribe from these at any time.</p>
+      <p><strong>Deleting your details.</strong> To have your audit details deleted, email hello@righthandassistance.com with the subject “Delete my audit data”, using the email address you entered in the audit. We will delete your name, email address, business name, website and audit results from our database within 30 days, and confirm by email once it is done. Copies held by Google are deleted automatically within 30 days of your audit. Unless you ask us to delete it sooner, we delete audit information 12 months after your audit.</p>
+
+      <h2>How We Use Information</h2>
+      <p>We use personal information to:</p>
+      <ul>
+        <li>respond to enquiries and book calls;</li>
+        <li>scope, deliver and manage the services you engage us for;</li>
+        <li>invoice you and process payments;</li>
+        <li>run AI search audits and give you the results;</li>
+        <li>send marketing emails to people who have agreed to receive them, and to current and past clients;</li>
+        <li>contact businesses about services that may be relevant to them;</li>
+        <li>improve our services, tools and website; and</li>
+        <li>meet our legal, tax and record-keeping obligations.</li>
+      </ul>
+      <p>We do not sell personal information.</p>
+      <p><strong>Marketing.</strong> We only send marketing emails to people who have agreed to receive them (for example, by ticking the marketing box when running an audit), to current and past clients, and to businesses whose published contact details relate to services we offer. Every marketing email includes an unsubscribe option, and we act on unsubscribe requests within 5 business days. You will still receive essential messages about work you have engaged us for.</p>
+
+      <h2>Client Work</h2>
+      <p>When we work for you, you may give us access to your systems, documents and data, including personal information about your customers, staff or program participants. We:</p>
+      <ul>
+        <li>use it only to complete the work you have engaged us for, and as you instruct;</li>
+        <li>keep it confidential, and limit access to the people working on your project;</li>
+        <li>never use it for our own marketing, or in case studies unless it is fully anonymised so that no person or organisation can be identified; and</li>
+        <li>keep an archive of completed work so we can send you a copy if you need one later. You can ask us to delete your project files at any time.</li>
+      </ul>
+      <p>We store client work in Google Workspace (Gmail, Drive, Docs, Sheets and Slides) and keep backups on our own secure computer. Google may store this information outside Australia.</p>
+      <p><strong>AI tools.</strong> We may use AI tools, such as Claude and ChatGPT, to help complete work. We use paid plans with privacy settings that stop our information being used to train AI models, and we never enter identifying personal information into AI tools.</p>
+      <p>You are responsible for having the right to share any personal information you give us, and for telling the people it is about where needed.</p>
+
+      <h2>Meeting Recordings</h2>
+      <p>We record client calls using Fathom or Gemini in Google Meet, and we will tell you before recording starts. Recordings and transcripts help us keep accurate notes and deliver your work.</p>
+      <p>We may use excerpts from transcripts to create training materials and content, but only after removing anything that could identify you, your business or anyone else. We never share recordings outside our team and service providers.</p>
+      <p>We review recordings and transcripts each year and delete those we no longer need. You can ask us to delete the recording of your call at any time.</p>
+
+      <h2>Who We Share Information With</h2>
+      <p>We only share personal information where it is needed for the purposes in this policy:</p>
+      <ul>
+        <li><strong>Our team:</strong> Jasmine Marsh, and team members and contractors who need the information to do their work. They must keep it confidential.</li>
+        <li><strong>Service providers:</strong> the platforms we use to run our business, listed below.</li>
+        <li><strong>As required by law:</strong> where the law requires it, for legal proceedings, or to establish or protect our legal rights.</li>
+        <li><strong>If the business is sold:</strong> to a new owner of Right Hand Assistance, who must handle your information in line with this policy.</li>
+      </ul>
+      <table>
+        <thead><tr><th>Provider</th><th>What it is used for</th></tr></thead>
+        <tbody>{providers.map(([p, u]) => <tr><td>{p}</td><td>{u}</td></tr>)}</tbody>
+      </table>
+      <p><strong>Overseas disclosure.</strong> Apart from audit results stored in Sydney, most of these providers store or process information on servers likely to be located in the United States, and their subcontractors may operate in other countries. We choose providers with recognised security and privacy practices.</p>
+
+      <h2>Cookies and Analytics</h2>
+      <p>Cookies are small files stored on your device when you visit a website. Our website, hosted by Vercel, does not set cookies, and we do not currently use analytics on it. Our Insights blog runs on Google Sites, which uses cookies to keep the site secure and working. Our AI Search Visibility Auditor sets one security cookie from Google reCAPTCHA (_GRECAPTCHA) to protect against bots, and no analytics or advertising cookies.</p>
+      <p>We do not currently use advertising cookies such as the Meta (Facebook) Pixel. If we start using them, we will update this policy first.</p>
+      <p>You can block or delete cookies in your browser settings, but some parts of our website may not work properly if you do.</p>
+
+      <h2>Security, Data Breaches and Retention</h2>
+      <p><strong>How we protect your information.</strong> We take reasonable steps to protect personal information from misuse, loss and unauthorised access. These include using reputable platforms that encrypt information, a password manager (1Password), two-factor authentication where available, and limiting access to the people who need it.</p>
+      <p>No online system is completely secure, so we cannot guarantee the security of information sent to us online.</p>
+      <p><strong>Data breaches.</strong> If a data breach involving your personal information is likely to cause you serious harm, we will take steps to contain it and tell you as soon as practicable, including what you can do to protect yourself.</p>
+      <p><strong>How long we keep information.</strong></p>
+      <ul>
+        <li>AI search audit results: 12 months, unless you ask us to delete them sooner.</li>
+        <li>Client project files: archived after the project ends so we can send you copies later, and deleted on request.</li>
+        <li>Billing and payment records: at least five years, to meet tax obligations.</li>
+        <li>Meeting recordings: reviewed each year and deleted when no longer needed, or sooner on request.</li>
+        <li>Marketing email details: until you unsubscribe.</li>
+      </ul>
+      <p>When we no longer need information, or you ask us to delete it, we delete or de-identify it, unless the law requires us to keep it.</p>
+
+      <h2>Accessing, Correcting and Deleting Your Information</h2>
+      <p>You can ask to:</p>
+      <ul>
+        <li>find out what personal information we hold about you, how we have used it and who we have shared it with;</li>
+        <li>receive a copy of it;</li>
+        <li>correct information that is inaccurate, out of date or incomplete; or</li>
+        <li>have your information deleted.</li>
+      </ul>
+      <p>Email hello@righthandassistance.com. We may need to confirm your identity first. We will respond within 30 days, at no charge. If we cannot meet a request, for example because the law requires us to keep certain records, we will explain why in writing.</p>
+      <p><strong>Anonymity.</strong> You can browse our website without telling us who you are. However, we need your name and contact details to run an audit, provide services or invoice you.</p>
+
+      <h2>Complaints</h2>
+      <p>If you have a concern about how we have handled your personal information, please contact us in writing. We will acknowledge your complaint within 5 business days and aim to resolve it within 30 days.</p>
+      <p>If you are not satisfied with our response, you can contact the Office of the Australian Information Commissioner (OAIC) at <a href="https://www.oaic.gov.au" target="_blank" rel="noopener">www.oaic.gov.au</a> or on 1300 363 992.</p>
+
+      <h2>Changes to This Policy</h2>
+      <p>We may update this Privacy Policy to reflect changes to the law, our services or the tools we use. We will update the effective date at the top of this page and, for significant changes, post a notice on our website.</p>
+
+      <h2>Contact Us</h2>
+      <p>Privacy Officer: Jasmine Marsh<br />Right Hand Assistance<br />Email: <a href="mailto:hello@righthandassistance.com">hello@righthandassistance.com</a><br />Phone: <a href="tel:+61455625354">0455 625 354</a><br />Post: 184 Marine Terrace, Geraldton WA 6530</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,143 @@
+---
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '../styles/global.css';
+import { site, nav } from '../data/site.js';
+import { business, website } from '../data/schema.js';
+
+const {
+  title,
+  description,
+  heroTitle = null,
+  home = false,
+  schema = [],
+  ogImage = '/img/og.jpg',
+} = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = site.url + (path === '/' ? '/' : path);
+const fullTitle = home ? `${site.name} | Documents, courses and reports for small business, Geraldton WA` : `${title} | ${site.name}`;
+const ld = [business, website, ...schema];
+const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={home ? site.name : title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={site.url + ogImage} />
+    <meta property="og:locale" content="en_AU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#545844" />
+    {ld.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="topbar">
+      <span>Is AI recommending your business?</span>
+      <a class="btn btn-small btn-line" href={site.auditor} target="_blank" rel="noopener">Check for free</a>
+    </div>
+
+    <header class:list={['hero', home ? 'hero-home' : 'hero-page']}>
+      <img class="hero-img" src="/img/header-desk.jpg" alt="" width="1800" height="1350" fetchpriority="high" />
+      <div class="hero-shade"></div>
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="/" aria-label="Right Hand Assistance home">
+          <img src="/img/submark-ivory.png" alt="" width="40" height="40" />
+          <span>Right Hand Assistance</span>
+        </a>
+        <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+        <ul id="menu" class="menu">
+          {nav.map((item) => (
+            <li class:list={[item.children && 'has-sub']}>
+              <a
+                href={item.href}
+                class:list={[isActive(item.href) && !item.external && 'active']}
+                aria-current={isActive(item.href) && !item.external ? 'page' : undefined}
+                {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}
+              >{item.label}</a>
+              {item.children && (
+                <ul class="sub">
+                  {item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {home ? (
+        <div class="hero-logo">
+          <img src="/img/logo-primary-ivory.png" alt="Right Hand Assistance" width="1400" height="371" />
+        </div>
+      ) : (
+        <div class="hero-title"><h1>{heroTitle ?? title}</h1></div>
+      )}
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div>
+          <img class="footer-logo" src="/img/logo-primary-ivory.png" alt="Right Hand Assistance" width="1400" height="371" />
+          <p class="footer-line">The bridge between small business and technology.</p>
+        </div>
+        <div>
+          <h2 class="eyebrow">Get in touch</h2>
+          <ul class="plain">
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a href={`tel:${site.phoneIntl}`}>{site.phone}</a></li>
+            <li>{site.town}, {site.stateLong}</li>
+            <li>{site.hours}</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="eyebrow">Pages</h2>
+          <ul class="plain">
+            <li><a href="/about">About</a></li>
+            <li><a href="/work-with-me">Work with me</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href={site.blog} target="_blank" rel="noopener">Insights | Blog</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="eyebrow">Follow</h2>
+          <ul class="plain">
+            <li><a href={site.facebook} target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+          <a class="btn btn-ivory" href={site.booking} target="_blank" rel="noopener">Book a free 30-minute chat</a>
+        </div>
+      </div>
+      <div class="wrap footer-base">
+        <span>© Right Hand Assistance 2026 · Jasmine Marsh trading as Right Hand Assistance · ABN {site.abn}</span>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector('.menu-btn');
+      const menu = document.getElementById('menu');
+      btn?.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        menu?.classList.toggle('open', !open);
+      });
+    </script>
+  </body>
+</html>

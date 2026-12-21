@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site, services } from '../../data/site.js';
+import { servicePages } from '../../data/servicePages.js';
+import { breadcrumbs, serviceSchema } from '../../data/schema.js';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug } }));
+}
+const { slug } = Astro.params;
+const s = services.find((x) => x.slug === slug);
+const p = servicePages[slug];
+const others = services.filter((x) => x.slug !== slug);
+const schema = [
+  serviceSchema(s, p.intro),
+  breadcrumbs([
+    { name: 'Home', path: '/' },
+    { name: 'Work with me', path: '/work-with-me' },
+    { name: s.title, path: `/work-with-me/${slug}` },
+  ]),
+];
+---
+<Base title={s.title} description={p.description} schema={schema}>
+  <section>
+    <div class="wrap split">
+      <div><img src={s.img} alt={s.alt} width="1200" height="900" /></div>
+      <div>
+        <p class="eyebrow">{p.eyebrow}</p>
+        <h2>{p.headline}</h2>
+        <p class="lead">{p.intro}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-ivory">
+    <div class="wrap">
+      <h2>How we can <em class="accent">help</em></h2>
+      <div class="what-table">
+        {p.items.map(([t, get, incl], i) => (
+          <div class="what-item">
+            <h3><span class="n">{i + 1}.</span>{t}</h3>
+            <p>{get}.</p>
+            <p class="incl"><strong>This can include:</strong> <span set:html={incl} /></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-olive">
+    <div class="wrap">
+      <p class="eyebrow">You might be thinking</p>
+      <ul class="quotes">{p.thinking.map((q) => <li>{q}</li>)}</ul>
+    </div>
+  </section>
+
+  {p.aiNote && (
+    <section>
+      <div class="wrap narrow">
+        <h2>{p.aiNote.title}</h2>
+        <p class="lead">{p.aiNote.body}</p>
+      </div>
+    </section>
+  )}
+
+  {p.example && (
+    <section>
+      <div class="wrap narrow">
+        <h2>Something we’ve <em class="accent">done</em></h2>
+        <div class="example"><p style="margin:0">{p.example}</p></div>
+      </div>
+    </section>
+  )}
+
+  <section class:list={[(p.example || p.aiNote) ? 'band-ivory' : '']}>
+    <div class="wrap narrow center">
+      <h2>{p.closingBold}</h2>
+      <p class="lead">{p.closingRest}</p>
+      <div class="btn-row">
+        <a class="btn" href={site.booking} target="_blank" rel="noopener">Let’s have a chat</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <p class="eyebrow">Other ways we can help</p>
+      <ul class="plain">
+        {others.map((o) => <li><a href={`/work-with-me/${o.slug}`}>{o.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

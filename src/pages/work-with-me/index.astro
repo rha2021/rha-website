@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site, services } from '../../data/site.js';
+import { breadcrumbs } from '../../data/schema.js';
+---
+<Base
+  title="Work with me"
+  description="Documents, online courses, reports and repeat jobs, handed over to Right Hand Assistance in Geraldton WA. Tell us what’s stuck and we’ll work out the rest."
+  schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Work with me', path: '/work-with-me' }])]}
+>
+  <section>
+    <div class="wrap narrow">
+      <p class="lead">You don’t need to know what it’s called, which tool it needs or whether it’s even possible. Tell me what’s stuck, and we’ll work out the rest.</p>
+    </div>
+    <div class="wrap">
+      <div class="cards two">
+        {services.map((s) => (
+          <a class="card" href={`/work-with-me/${s.slug}`}>
+            <div class="img-wrap"><img src={s.img} alt={s.alt} width="1200" height="900" loading="lazy" /></div>
+            <h3>{s.title}</h3>
+            <p>{s.short}</p>
+            <span class="more">See how it works</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-olive">
+    <div class="wrap narrow center">
+      <h2>Not sure which one you <em class="accent">need?</em></h2>
+      <p class="lead">Most people aren’t. Book a free chat and tell me what’s on your list.</p>
+      <div class="btn-row"><a class="btn btn-ivory" href={site.booking} target="_blank" rel="noopener">Book a free 30-minute chat</a></div>
+    </div>
+  </section>
+</Base>
